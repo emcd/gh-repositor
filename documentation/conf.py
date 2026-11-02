@@ -104,8 +104,8 @@ linkcheck_ignore = [
     r'https://pypi.org/project/gh-repositor/',
     # Github aggressively rate-limits access to certain blobs.
     r'https://github\.com/.*/.*/blob/.*',
-    # Crates.io web frontend 404s from some egress environments, even for
-    # crates which exist (API confirms them). Do not fail builds on it.
+    # Crates.io fingerprints user agents and 404s bot-like probes
+    # (e.g. linkcheck), so all crate pages must be ignored.
     r'https://crates\.io/crates/.*',
     # Avoid timeouts for slow sites.
     r'http://www\.catb\.org/~esr/faqs/smart-questions\.html',
