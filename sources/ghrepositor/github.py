@@ -100,7 +100,7 @@ async def get_repository_public_key(
     return __.immut.Dictionary( response.json( ) )
 
 
-async def add_repository_secret(  # noqa: PLR0913
+async def add_repository_secret(  # noqa: PLR0913, PLR0917
     client: __.httpx.AsyncClient,
     repository_owner: str,
     repository_name: str,
@@ -257,7 +257,7 @@ async def configure_deployment_policies(
         try:
             response = await client.post( url, json = policy )
             response.raise_for_status( )
-        except __.httpx.HTTPStatusError as exception:  # noqa: PERF203
+        except __.httpx.HTTPStatusError as exception:
             raise _exceptions.DeploymentPolicyConfigurationFailure(
                 policy,
                 status_code = exception.response.status_code
