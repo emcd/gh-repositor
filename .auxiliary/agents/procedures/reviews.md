@@ -102,9 +102,21 @@ For non-trivial delegated work, review requests include:
 - Complete commit list with hashes and one-line descriptions.
 - For updated packets: changed files/contracts plus finding addressed plus evidence identity.
 - Validation commands run and results, including skipped checks or known gaps.
+- For observed failures or claims relying on prior failures, link or include
+  the case record described in
+  [Flake and failure evidence](#flake-and-failure-evidence) and state
+  disposition: open (tracker and owner), fixed (verification), or retired
+  (operator approval and retained coverage rationale).
 - Intended contract: what must be true after the change lands.
 - For each added test/control: claim established; referenced behavior/contract (version/hash plus location); relevant ordering/setup; assertions that actually prove it; limits. New behavior may cite the approved contract, not invent a retired implementation.
 - Coverage requests: a blocking request for more coverage must name a credible failure path, material consequence, and gap in existing coverage; otherwise mark it nonblocking. Authors may answer with existing evidence, a smaller test, or a simpler design; reviewers retain full inspection scope. For new integration/smoke tests, state what contract requires that boundary, why a smaller test cannot verify it, and the material regression consequence the boundary guards. Follow the canonical test design rules in `.auxiliary/agents/standards/tests.md` rather than duplicating them here.
+- For added or requested tests, challenge applicable risks: live or external
+  setup the contract does not require; elapsed time or a proxy substituted
+  for the condition the next step requires (polling the actual condition is
+  valid); shared mutable state without isolation between cases; cleanup with
+  no named owner or bound; and discarded errors that let a refusal or
+  mismatch surface only as a timeout. Identify how a cited weakness could
+  invalidate the claim.
 - Review concerns, if any: genuine uncertainty or risky areas only.
 - Known risks, accepted tradeoffs, deferred items, or intentional branch staleness.
 
@@ -415,3 +427,32 @@ If the result is wrong, recover with `git reset --hard ORIG_HEAD` — git sets `
   checked.
 - When a standing rule and newer direction conflict, surface the conflict to
   Operator before acting on the newer direction.
+
+#### Flake and failure evidence
+
+- Preserve the first red: capture the link, log, or trace of the first
+  failing run before any rerun; reruns never overwrite it. If unavailable,
+  record what is missing and why; distinguish a later reproduction. Cite the
+  original failure record or, if unavailable, the documented gap and the
+  evidence supporting the narrower closure claim.
+- Record exact conditions: tree SHA (with dirty delta if any), command,
+  runner/OS/architecture, profile/features, concurrency, relevant
+  fixture/config, and named cases. State which conditions changed and limit
+  conclusions accordingly.
+- Name the failing phase and assertion or observed error; state if the
+  intended assertion was never reached. Separate observations from inferred
+  mechanisms. Cite direct evidence or a controlled comparison and its
+  limits; reproducing a mechanism alone does not attribute a historical
+  red. For prevention claims, show control sensitivity and actual phase
+  engagement.
+- Scope every green run: isolated, local, threaded-hook, and CI runs each
+  establish only their own conditions. An isolated green does not attribute
+  or clear the first red, and a local or threaded-hook pass does not
+  substitute for CI conditions (or vice versa).
+- Unresolved failures stay tracked; silent retry-until-green is not closure.
+  Verify the fix at the identified fixed revision under the original
+  relevant conditions, with named execution and evidence the failure path
+  was addressed; document deviations and residual gaps. Do not require new
+  live infrastructure when smaller evidence establishes the claim.
+  Retirement requires operator approval with retained coverage for the
+  property at risk.
