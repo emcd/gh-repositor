@@ -33,11 +33,52 @@
    :target: https://github.com/emcd/gh-repositor/blob/master/LICENSE.txt
 
 
-.. todo:: Provide project description and key features.
+🗄️ **Create and configure GitHub repositories from the command line** —
+``ghrepositor`` creates a new public GitHub repository and applies your
+standard secrets, branch protections, and Pages deployment policies in one run.
+
+
+The tool is for maintainers who create repositories repeatedly and want every
+new project to start from the same baseline: signed-commit protection on
+``master`` and ``release-*`` branches, deployment policies for the ``master``
+branch and ``v[0-9]*`` release tags, and GitHub Pages served through GitHub
+Actions. A small Python library surface underlies the command, but the
+executable is the primary interface.
+
+
+Key Features ⭐
+===============================================================================
+
+* **One-command repository creation** — creates the GitHub repository and
+  reports its URL when configuration completes.
+
+* **Standard secrets installed** — adds your commit-signing and Anthropic API
+  keys as encrypted repository secrets.
+
+* **Signed-commit branch protection** — protects ``master`` and ``release-*``
+  branches so commits must be signed.
+
+* **Pages and deployment policies** — configures GitHub Pages through GitHub
+  Actions, with deployment branch policies for ``master`` and ``v[0-9]*`` tags.
+
+* **Flexible credentials** — reads the GitHub token, signing key, and API key
+  from environment variables, the ``gh`` CLI, your GPG keyring, or a ``.env``
+  file.
+
+
 
 
 Installation 📦
 ===============================================================================
+
+``gh-repositor`` is not yet published to PyPI, so the registry install commands
+below will not work until publication is enabled. Until then, install directly
+from GitHub with ``uv``:
+
+
+::
+
+    uv tool install git+https://github.com/emcd/gh-repositor
 
 Method: Install Executable Script
 -------------------------------------------------------------------------------
@@ -79,7 +120,45 @@ Or, install via ``pip``:
     pip install gh-repositor
 
 
-.. todo:: Provide usage examples and additional content.
+Usage 💡
+===============================================================================
+
+Try the command without installing anything by running it ephemerally straight
+from GitHub:
+
+
+::
+
+    uvx --from git+https://github.com/emcd/gh-repositor ghrepositor --help
+
+Create and configure a new repository by supplying your credentials and passing
+the new repository name as the single positional argument. The GitHub token,
+commit-signing key, and Anthropic API key can come from environment variables,
+from ``gh`` and your GPG keyring, or from a ``.env`` file in the working
+directory:
+
+
+::
+
+    export GITHUB_TOKEN='<your GitHub token>'
+    export GPG_SIGNING_KEY='<your exported signing subkey>'
+    export ANTHROPIC_API_KEY='<your Anthropic API key>'
+    ghrepositor my-new-project
+
+The command creates the public repository, installs the two secrets, applies
+signed-commit protection to ``master`` and ``release-*``, configures GitHub
+Pages through GitHub Actions, and prints the new repository URL. The name must
+not already exist under your account, and the run fails before creating
+anything if any required credential is missing.
+
+
+Documentation 📚
+===============================================================================
+
+* Full project documentation: https://emcd.github.io/gh-repositor/stable/sphinx-html/
+* API reference: https://emcd.github.io/gh-repositor/stable/sphinx-html/api.html
+* Release notes: https://github.com/emcd/gh-repositor/blob/master/documentation/changelog.rst (no releases published yet)
+
 
 
 Contribution 🤝
