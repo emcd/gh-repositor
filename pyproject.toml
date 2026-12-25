@@ -107,7 +107,7 @@ dependencies = [
   'myst-parser',
   'pyright',
   'pytest',
-  'ruff',
+  'ruff==0.17.0', # Keep in sync with ruff-pre-commit rev.
   'sphinx',
   'sphinx-copybutton',
   'sphinx-inline-tabs',
@@ -134,6 +134,9 @@ docsgen = [
 fragments = [
   """python .auxiliary/scripts/validate-fragments.py""",
 ]
+custom-gates = [
+  """python .auxiliary/scripts/validate-custom-gates.py""",
+]
 module-sizes = [
   """python .auxiliary/scripts/validate-module-sizes.py""",
 ]
@@ -147,6 +150,7 @@ linters = [
   """isort --check-only --diff sources tests""",
   """pyright sources""",
   'fragments',
+  'custom-gates',
   'module-sizes',
 ]
 packagers = [
@@ -320,6 +324,7 @@ max-complexity = 12
   'PLR0124',  # comparison-with-itself
   'PLR0913',  # too-many-arguments
   'PLR0915',  # too-many-statements
+  'PLR0917',  # too-many-positional-arguments
   'PLR1704',  # redefined-argument-from-local
   'PLR2004',  # magic-value-comparison
   'PLW0129',  # assert-on-string-literal
